@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#1e4e2f" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <title>packsaz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+ <header>
+  <div class="title">پــــک ســــاز</div>
+  <span class="menu-icon">☰</span>
+</header>
+
+<div id="sideMenu" class="side-menu">
+  <span onclick="newPacking()">پکینگ جدید</span>
+  <span onclick="loadPacking()">باز کردن پکینگ</span>
+  <span onclick="savePacking()">ذخیره</span>
+  <span onclick="saveJPEG()">ذخیره عکس</span>
+  <span onclick="savePDF()">ذخیره PDF</span>
+  <span onclick="enableEditMode()">ویرایش ردیف</span>
+</div>
+
+<div id="editMessage" style="display:none; text-align:center; margin:10px; font-weight:bold;">
+  <div>حالت ویرایش فعال شد. روی ردیف کلیک کنید.</div>
+  <div style="margin-top:8px;">
+    <span onclick="disableEditMode()" style="color:#1e4e2f; cursor:pointer;">خروج از حالت ویرایش</span>
+  </div>
+</div>
+
+<form id="packingForm">
+  <div class="row">
+    <input type="text" id="listTitle" placeholder="عنوان لیست">
+    <button type="button" id="setTitleBtn" class="submit">ثبت عنوان</button>
+  </div>
+  <hr>
+  <div class="row">
+    <label><input type="checkbox" id="isBundle"> بندل ترکیبی (")</label>
+  </div>
+  <div class="row">
+    <input type="number" id="height" placeholder="ارتفاع (cm)" step="0.01">
+    <input type="number" id="width" placeholder="عرض (cm)" step="0.01">
+    <input type="number" id="length" placeholder="طول (cm)" step="0.01">
+    <input type="number" id="count" placeholder="تعداد" step="1">
+  </div>
+  <div class="row">
+    <button type="submit" class="submit">ثبت</button>
+    <button type="button" id="deleteBtn" style="display:none;" onclick="deleteRow()">حذف</button>
+    <button type="button" id="moveBtn" style="display:none;" onclick="moveRowToPosition()">جابه‌جایی به ردیف</button>
+  </div>
+</form>
+
+<div id="outputArea">
+  <table>
+    <thead>
+      <tr>
+        <th>متراژ</th>
+        <th>تعداد</th>
+        <th>طول</th>
+        <th>عرض</th>
+        <th>ارتفاع</th>
+        <th>ردیف</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="footer">جمع متراژ: <span id="totalVolume">0</span></div>
+</div>
+
+<script src="main.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(registration => {
+          console.log('Service Worker registered with scope:', registration.scope);
+        }).catch(error => {
+          console.error('Service Worker registration failed:', error);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>
